@@ -1,3 +1,7 @@
+{
+  Edit this file and set your distributor URL and API Keys.
+  save this file as apikeys.inc to compile AmiFox
+}
 const
   WRPURL = 'url.to.amifox.distributor';
 

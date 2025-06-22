@@ -8,6 +8,8 @@ uses
   Classes, SysUtils, fphttpclient, Syncobjs,
   XMLRead, DOM;
 
+// if copmpilation fails at this point, you have to create an apikeys.inc file
+// check apikeys.inc.template for an example
 {$I apikeys.inc}
 
 type
