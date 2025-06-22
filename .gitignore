@@ -1,0 +1,11 @@
+AmiFox
+apikeys.inc
+*.ini
+*.dat
+*.uaem
+*.lps
+*.lha
+History/
+backup/
+units/
+lib/

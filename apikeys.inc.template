@@ -1,0 +1,7 @@
+const
+  WRPURL = 'url.to.amifox.distributor';
+
+  BearerToken = ''; // bearer Token for the AmiFox distributor
+
+  ItchioKey = '';  // Itch.io API Key for downloads from Itch.io
+

@@ -1,0 +1,738 @@
+@DATABASE
+@TOC MAIN
+@NODE MAIN "AmiFox"
+@$VER AmiFox.guide 0.3 (21.03.2023)
+
+AmiFox
+******
+
+This is a WWW browser for Amiga unlike anything you`ve seen before. It
+is not an ordinary web browser, but a client that gets the webpage
+as an image file rendered online by an WRP (Web Rendering Proxy) server.
+
+Here Is The AmiFox Guide
+------------------------
+
+@{" Requirements " LINK Requirements} -Important To Read Before Install-
+@{" Installation " LINK Install}
+@{" GUI " LINK GUI}
+@{" Acknowledgements " LINK Acknowledgements}
+@{" History " LINK History}
+
+Development & Server
+====================
+
+McDope:
+http://blog.mcdope.org
+https://github.com/tenox7/wrp
+
+Idea & Guide
+============
+
+Amix:
+https://www.amitopia.com
+
+New Versions
+============
+
+http://blog.alb42.de/programs/amifox
+
+Thanks for using AmiFox!
+
+
+@ENDNODE
+
+@NODE Requirements "Requirements"
+
+Requirements
+------------
+
+Amiga68k Version
+================
+
+  - 68020
+  - 8MB RAM
+  - AmigaOS 3.x
+  - MUI 3.8+ (GUI)
+  - TCP/IP Stack (Roadshow, Miami or AmiTCP 4)
+    bsdsocket.library Ver 4+
+
+Optional
+========
+
+  - JPEG Datatype (Aminet)
+  - PNG Datatype (Aminet)
+  - GIF Datatype (Aminet)
+  - AmiSSL (for secure connections and downloads)(Aminet)
+  - Texteditor.mcc (https://github.com/amiga-mui/texteditor)
+
+Speed Tests
+===========
+
+Amiga 1200 68060 100MHz (RTG): 4 to 8 seconds loading time
+Amiga 4000 68040 25MHz (AGA): 9 to 29 seconds loading time
+
+For watching YouTube clips
+==========================
+
+You cant watch YouTube clips with AmiFox, but with AmiTube you can:
+http://blog.alb42.de/programs/amitube
+
+AmiTube Requires Classic Amiga with AmigaOS 3.x or Newer
+
+
+@ENDNODE
+
+@NODE Install "Installation"
+
+Installation
+------------
+
+Make sure to install MUI 3.8+ before using AmiFox!:
+(http://aminet.net/package/util/libs/mui38usr)
+
+To install AmiFox
+=================
+
+1)
+Unarchive the archive
+
+2)
+Drag the Folder to the favourite position on the hard drive.
+
+3)
+After first start one should first go to the @{"Settings" LINK SettingsWindow}
+to set some basic settings, especially the format of the images
+
+
+Available ToolTypes
+===================
+
+UseSSL
+  use this Tooltype to disable secure connection e.g. UseSSL=NO
+
+WRPSERVER
+  use this Tooltype to use your own WRP Server enter the URL
+  behind it e.g. WRPSERVER=http://myserver:8080/
+  if you have AmiSSL installed it can also be https if your server has
+  SSL activated.
+
+WRPTOKEN
+  use this Tooltype if your own WRP needs a token to connect, see
+  WRPs help for more information.  e.g WRPTOKEN=secret
+
+@ENDNODE
+
+@NODE MainWindow "Main Window"
+
+Main Window
+-----------
+
+In the main window area of the AmiFox WWW browser, you can:
+
+* Navigate on various webpages
+* Click onto links
+* Click and drag the scrollbar visible in the image to scroll
+  or click to scroll. (Scrollbar GUI can be adjusted in MUI Settings)
+* Type Text to send to Input Text areas of a webpage that includes Enter
+  support
+
+The main Menu has the following Items:
+
+@{"Main Menu" LINK MainMenu}
+
+@{"Navigation Buttons" LINK NaviButtons}
+  to navigate to the last webpage or next in History (on the server)
+
+Stop Button
+  If a loading got stuck you can press stop it will try to stop
+  the current loading process and load the currently shown webpage
+  again to prevent an not defined status
+
+@{"Url Edit" LINK UrlEdit}
+  An Edit To enter the URL
+
+@{"Reget/Reload/Zoom" LINK ReloadButtons}
+  To Reget or reload the webpage or change the Zoom level
+
+@{"Send Text" LINK SendText}
+  To send texts and other keystrokes to the current page
+
+@{"Webpage Image" LINK WebpageImage}
+  the Image downloaded from the server showing the webpage
+
+@{"Download Bar" LINK DownloadBar}
+  if a download is announced by the webpage you can start it here
+
+@{"Status Bar" LINK StatusBar}
+  Status of the program or loading of Webpage
+
+@ENDNODE
+
+@NODE UrlEdit "URL Input"
+
+URL Input
+---------
+
+*> Enter the a web address and press enter to load the website.
+URL must begin with "https://" or "http://"
+
+*> If you dont type "https://" or "http://" all other input is
+denied at the moment
+
+The X Button deletes the current input and resets it to "https://"
+
+The edit also has a context menu to copy the URL to clipboard
+or paste the contents of the clipboard into the url.
+The the clipboard contents starts with "http" the contents of the
+url edit will be replaced, otherwise it is added at the end.
+
+@ENDNODE
+
+@NODE NaviButtons "Navigation Buttons"
+
+Navigation Buttons
+------------------
+
+Backward (history in current session)
+Forward (history in current session)
+Stop (if a webpage stuck in loading)
+
+
+@ENDNODE
+
+@NODE ReloadButtons "Reload Buttons"
+
+ReGet Button
+-------------
+This one fetches the current page again (might helpful, due changes because
+of incomplete loading, animations, javascript..)
+
+
+Reload Button
+-------------
+Forces reloading of page on the Server.
+
+
+Zoom
+----
+Zoom (dropdown menu) in and out of the page
+
+0.5 = usually to small to read text but a good overview
+0.6
+0.7 = (Nice for low resolution screens)
+0.8
+0.9
+1.0 = Default View
+1.1
+1.2
+1.3 = (Max Zoom)
+
+
+@ENDNODE
+
+@NODE SendText "Send Text"
+
+Text input on webages
+---------------------
+
+Send the text to the Webpage
+============================
+
+Just begin to type. Then the text will be filled into the "Send Text"
+field and press enter or "Send" button.
+
+When you press enter or hit the "Send" button. The text that you typed
+will be sent to the webpage.
+
+Unless you click on the text field area. AmiFox will send the text to
+the first text field that is open.
+
+If you want another field to get the text. Make sure that the text input
+field on the webpage has the focus (usually a cursor to see)
+
+For longer texts also containing newlines or tabs and on use the "..."
+Button, a new window will open with a texteditor inside (needs
+texteditor.mcc) here you can send longer text.
+
+Be warned the texts are send as keystroken, so long texts will need a
+long time on the server, it is advided to stay under 1000 chars.
+And send in smaller portions if one need longer texts.
+
+Send Return to the Webpage
+==========================
+
+Press "Send Return" to send an enter to the webpage, for example to
+start the search
+
+Press "Send Backspace" to send a backspace to server to delete a
+character.
+
+You can use the cursor keys as well on the webpage (sometimes they work)
+
+for fast scrolling the webpage you can use Shift Cursor up and Shift
+cursor down or the mouse wheel.
+
+@ENDNODE
+
+
+@NODE WebpageImage "Webpage Image"
+
+WebPage Image
+=============
+
+Here the image of the webpage is shown.
+
+A click to anywhere in that image will be send to the server and a new
+image is captured.
+
+You can also holde the mouse down at one position and move the mouse
+before releasing, that way you can for example move the in image
+scrollbar directly to the end or move the map in Openstreetmap.
+
+If there are link on the page when you hold the mouse over the link
+the url of the link will appear in the status bar when the function
+"Get Url at position" is set to "Yes" (only with AmiFox-Server 0.3+)
+If this URL appears in the Statusbar you can right click and choose
+Download Link to directly download that linked file
+works very nicely on Aminet Links for example. Or you can copy the link
+to clipboard e.g. to use an other program to download it or send via
+email.
+
+Another entry in the context menu is Save Image, which saves the
+currently shown page as image file.
+
+@ENDNODE
+
+
+@NODE DownloadBar "Download Bar"
+
+Download Bar
+------------
+
+If a webpage offers a download (most likely you clicked a download link)
+then a download bar appears with the name and a button to click to start
+the download.
+
+Because the download is not made by the server but the Amiga, AmiSSL
+is needed for downloads from SSL pages and if the download needs some
+cookies or form parameter or login it will most likely not work.
+
+Press Download to start the downloading of the file (it will ask for a
+path and name before).
+
+OBS! = Some file sharing sites such as MEGA doesnt work
+
+If you have a direct línk to a downloadable file you can also try
+to right click and select "Download Link" if the url of the download
+is shown the in status bar. Only works wen "Get URL at position"
+is set to "Yes".
+
+
+@ENDNODE
+
+@NODE StatusBar "Status Bar"
+
+Status Bar
+----------
+
+Status:
+  current status of the program
+  Loading Page
+    page loaded in the server and result is downloaded to AmiFox
+  Downloading Image
+    Image of the webpage is downloaded from the server
+  Loading Image
+    Image is loaded via Datatype to show to user
+
+  Coords
+    when moving mouse
+  URL
+    when stopping over a link and "Get Url at position" in prefs is "Yes"
+
+  Time
+    when loading a page
+
+Progressbar
+  Progress of page loading
+
+Lock
+  closed lock - connection to server is secure (encrypted using AmiSSL)
+  open lock   - connection to server is not secure
+
+
+@ENDNODE
+
+@NODE SettingsWindow "Settings Window"
+
+Settings Window
+---------------
+
+History
+=======
+
+Record History:
+  Record the History of visited webpage URLs. Use the History Window
+  to access the recorded history.
+  Attention: this can be a huge speed penalty if the harddisk is slow.
+
+Size
+====
+
+Width  - Fit to window: Width of the webpge equals the width of the
+           current window (default)
+       - Fixed width: Set a fixed width with the edit next to it
+           if this is bigger than the window a scrollbar will appear
+
+Height - Fit to window: Height of the webpage equals the heigth of the
+           current window, if the webpage is longer than that a
+           scrollbar in the image will appear, you can click or drag and
+           click this scrollbar and the page will reload at the new
+           position
+
+       - Fixed height: Sets the height of the image to the height given
+           with the edit next to it. If the height is bigger than the
+           window height a MUI Scrollbar will show. If the page is
+           longer than this fixed height additionally a Webpage scrollbar
+           will appear both scrollbars can be operated individually.
+           When you use the mouse wheel to scroll it will first scroll
+           the MUI Scrollbar and if it reaches the end send a page down
+           to the webpage and jumps to the top for the next page.
+
+       - Full Size
+           Full Size will produce very big images, so only use that with
+           a lot of RAM and a fast computer, but you have the advantage
+           of scrolling through the page like you are used to with the
+           MUI Scrollbar
+
+Image
+=====
+
+Format:
+  PNG, *GIF, JPEG, *IFF   *= Number of colors can be selected
+
+  For PNG, GIF and JPEG a dedicated datatype is needed, we advise to use
+  the Warp Datatypes. IFF Datatype is build in on OS 3.0+
+  For GIF and IFF the number of colors can be choosen with a cycle gadget.
+
+Auto Hide scrollbars
+  By default the scrollbars are hidden when not needed to have more space
+  but this triggers a Bug in AROS Zune, therefore you can deactivate this
+  behavior here and the scrollbars stay always visible.
+
+Download
+========
+
+Specify the default drawer for downloads. The Filerequester to save will
+open by default at this position.
+
+External Programs
+=================
+
+AmiTube
+  Define a Path to the AmiTube executable if you want to open YouTube
+  URLs directly in AmiTube. If you are on a Youtube video page a
+  bar will appear under the page where you can send this URL via AREXX
+  to AmiTube (AROS at least AmiTube 1.4 is needed)
+
+MUIMapparium
+  Define a Path to the Mapparium (MUI or LCL) executable if you want to
+  send OpenStreetMap and Google Maps positions to Mapparium. If you are
+  on a Maps page a bar will appear under the page where you can send
+  this position via AREXX to Mapparium (AROS not supported)
+
+Mouse
+=====
+
+Get URL at position
+  if enabled AmiFox automatically tries to get the URL under the mouse
+  cursor. Can be disabled for slower computers
+
+Translate Language
+==================
+
+define the Langauge for the Translate menu using a two letter definition
+of the target language like pl, jp, zh and so on.
+
+Search Engine
+=============
+
+Default
+  Define the default engine to search with when you enter text to the URL
+  bar which is not an url (not starting with http:// or https://)
+Edit
+  Edit the available search engines and shortcuts.
+  Opens the @{"Search Prefs Window" LINK SearchPrefsWindow}
+
+@ENDNODE
+
+@NODE BookmarkWindow "Bookmark Window"
+
+Bookmark Window
+---------------
+
+All bookmarks of webpages you have bookmarked in AmiFox.
+You can create and manage bookmarks.
+
+
+@ENDNODE
+
+@NODE DownloadsWindow "Downloads Window"
+
+Downloads Window
+---------------
+
+In the File menu, you find Downloads.
+Here you can see the currently running downloads with
+Name, Progress, number of bytes downloaded, complete Size, current speed
+and estimated time to finish the download.
+
+Finished downloads automatically disappear from the list.
+
+@ENDNODE
+
+@NODE HistoryWindow "History Window"
+
+History Window
+--------------
+
+In the File menu, you find History Window.
+Here you can see the previously open webpages sorted by day and time.
+Click a date in the left list to see the history for a day in the right list.
+A double click on a history entry to jump to that saved URL
+
+Please notice the history function only works, if in settings the
+"Record History" is activated.
+
+Use the "Clear Day" Button to clear the history for the currently selected
+day.
+Use the "Clear All" Button to clear the complete History.
+
+@ENDNODE
+
+@NODE SearchEngineWindow "Search Engine Window"
+
+Search Engine Window
+--------------------
+
+every line consists of a direct link of a search engine where you can
+send directly search words to a search engine of your choice without
+need to go the webpage of that search engine
+every search entry consists of:
+- the name
+- short cut to use in the url bar
+- edit to type in your search words
+- a Button "X" to clear the contents of the edit
+- a Button "Search" to start to search with this engine and the
+  given search terms
+
+the short cut can be used in the URL bar of the main window to search 
+directly with that search engine without need to open the search window
+for example the short cut for google is "g"
+so if you want to search for Amiga you simply type
+"g:Amiga" to the URL bar of the @{"Main Window" LINK MainWindow} press enter
+and it will call google with the search word "Amiga"
+
+you can edit the entries of this window and the shortcuts in the
+@{"Search Prefs Window" LINK SearchPrefsWindow}
+
+
+@ENDNODE
+
+@NODE SearchPrefsWindow "Search Prefs Window"
+
+Search Prefs Window
+-------------------
+
+Configure which search engines in the @{"Search Engine Window" LINK SearchEngineWindow}
+and which shortcuts can be used in the URL bar of the @{"Main Window" LINK MainWindow}
+
+On the left side is a list of all the currently configured click on one to edit its
+properties, use "+" too add a new one or "-" to remove the currently selected entry
+
+after you clicked an entry to you can edit on the right side
+- the name shown as label
+- she shortcut for the URL bar
+- the URL for calling the search engine use %s as replacement
+  for the search words
+  if no %s is not found in the URL, the search words are added at the end
+
+Press Apply to apply the changes to the list.
+
+when you edited all the search engines as you like
+use the Save Button to save the settings.
+or Cancel to not apply the new settings.
+
+@ENDNODE
+
+
+@NODE MainMenu "Main Menu"
+
+Project Menu
+------------
+
+Downloads
+  opens the @{"Downloads Window" LINK DownloadsWindow}
+
+History
+  opens the @{"History Window" LINK HistoryWindow}
+
+Search Engines
+  Opens the @{"Search Engine Window" LINK SearchEngineWindow}
+
+Translate
+  Submenu with entries to the current webpage to the given
+  language
+  - to english
+  - to german
+  - to french
+  - to spanish
+  - to Prefs (us the langauge set in Prefs)
+
+Quit
+  End the program
+
+Edit
+----
+
+Copy URL
+  Copy the URL of the current page to clipboard
+
+Copy Text
+  if you selected some text on the webpage (with click and drag)
+  you can copy that text to clipboard (only with AmiFox-Server 0.2+)
+
+Get Server Clipboard
+  Some pages provide a Button to copy a text to the clipboard
+  (like gitlab the URL of the repository)
+  use this menu to get that server clipboard contents
+  (only with AmiFox-Server 0.2+)
+
+Settings
+--------
+
+MUI...
+  Open the MUI Settings for this application.
+
+Settings...
+  Open the @{"Settings Window" LINK SettingsWindow}
+
+
+Bookmarks
+---------
+
+Create Bookmark
+  Create a bookmark from the currently open website
+  URL and Name can be edited
+
+Manage Bookmarks
+  Opens the @{"Bookmark Window" LINK BookmarkWindow} used to add, edit
+  or rearrange Bookmarks.
+
+Bookmarks will appear after this, select one to jump to it.
+
+About
+-----
+
+About AmiFox...
+  About dialog with some informations about the program
+
+Check for Updates...
+  Check the Server for an updated Version of AmiFox, if available
+  AmiFox can directly download the newest archive to a chosen
+  destination.
+
+About MUI...
+  About dialog with informations about MUI and its maker
+
+@ENDNODE
+
+@NODE GUI "GUI"
+
+GUI
+===
+
+@{" Main Window " LINK MainWindow}
+@{" Settings Window " LINK SettingsWindow} (Settings Menu)
+  - @{"Search Prefs Window" LINK SearchPrefsWindow}
+@{" Bookmark Window " LINK BookmarkWindow} (File Menu)
+@{" Downloads Window " LINK DownloadsWindow} (File Menu)
+@{" Search Engine Window " LINK SearchEngineWindow} (File Menu)
+
+@ENDNODE
+
+@NODE Acknowledgements "Acknowledgements"
+
+Acknowledgements
+----------------
+
+Thanks to all users and beta testers.
+
+A special greetings to all members of the "Amitopia AmiDev Team" Discord
+
+@ENDNODE
+
+
+@NODE History "History"
+
+History
+-------
+
+0.7
+- Translate the currently shown webpage to other langauge
+  using google translate
+- Search engine shortcut via Search Window
+- Search engine shortcuts in URL bar
+- default search engine if text in url is not an URL
+- set your own search engine shortcuts
+
+0.6
+- Set Preferred language for the webpage (AmiFox-Server 0.4+)
+- Record History (Setting by default off)
+- History Window to reopen an old Webpage
+- Bugfixes
+
+0.5
+- Itch.io download requester
+- Show URL as QR code
+- Bugfixes on size calculation
+- Checking for too old TCP/IP Stack
+
+0.4  "Amiga 38 Version"
+- AREXX commands added
+- AREXX example added
+- URL as parameter
+- Auto Hide lower status panel
+- second input panel hideable for smaller screens
+- Serial Number(just shows serial)
+- Amiga 38 logo
+- Check for network connection
+- Bugfixes
+
+0.3
+- Copy Text from selected webpage (AmiFox-Server 0.2+)
+- Copy Clipboard from Server (AmiFox-Server 0.2+)
+- IFF Format (AmiFox-Server 0.2+)
+- send longer texts to page (needs texteditor.mcc)
+- Mouse wheel support
+- Shift cursor up/down send as Page up/Down (AmiFox-Server 0.2+)
+- Error message when Datatype could not load image
+- send Youtube URLs to AmiTube
+- send Google Maps and OpenStreetmap positions to Mapparium
+- AROS Version atm i386 and 64bit ABIv11
+- Read URL at Mouse position
+- direct download of catched URL at mouse position
+- save Webpage Image
+- Copy/Paste URL
+
+0.2:
+- First Official release
+- Based on heavily modified WRP
+- WRP load balancing for multiple users by McDope
+
+0.1
+- Inital try as Printing to PDF
+- too the links from PDF
+
+
+@ENDNODE
