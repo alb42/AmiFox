@@ -11,7 +11,7 @@ To serve muliple users at the same time (each with own virtual chrome session) [
 To Compile you need to create an apikeys.inc file, with the URL of the [WRP distributor](https://github.com/mcdope/wrpdistributor) and Bearer Token for the distributor (check apikeys.inc.template as example).
 
 Cross compilation is strongly advised, natively compiling on Amiga is possible but need a lot of RAM (128 MB+).
-Check the [FPC Amiga Wiki](https://fpcamigawiki.alb42.de/index.php?title=Installation_Classic#Crosscompile_from_Linux) how to create an Amiga Cross compiler on your Linux System. You will need [MUIClass](https://github.com/alb42/MUIClass) to compile the project. for example to compile for Classic Amiga 68020:
+Check the [FPC Amiga Wiki](https://fpcamigawiki.alb42.de/index.php?title=Installation_Classic#Crosscompile_from_Linux) how to create an Amiga Cross compiler on your Linux System. You will need [MUIClass](https://codeberg.org/ALB42/MUIClass) to compile the project. for example to compile for Classic Amiga 68020:
 ```
 fpc -Tamiga -Pm68k -Avasm -XV -Fu/path/to/MUIClass/src AmiFox.lpr
 ```
