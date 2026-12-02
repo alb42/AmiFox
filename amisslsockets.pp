@@ -63,7 +63,7 @@ threadvar
     SSLErrNo: Integer;
     SSLInitDone: Boolean;
 { TSocketHandler }
-Resourcestring
+const
   SErrNoLibraryInit = 'Could not initialize OpenSSL library';
 
 
@@ -100,29 +100,53 @@ begin
 end;
 
 function TAmiSSLSocketHandler.Connect: Boolean;
+var
+  SSL: PSSL;
+  HostStr, TargetStr: AnsiString;
 begin
-  Sleep(1); // not sure why this is needed, but without, no connection
   Result := InitContext(False);
-  // try again
-  if Not Result then
+  if not Result then
   begin
     Sleep(100);
     Result := InitContext(False);
   end;
-  if Result then
+  if not Result then
+    Exit;
+
+  web := BIO_new_ssl_connect(ctx);
+  if not Assigned(web) then
   begin
-    web := BIO_new_ssl_connect(ctx);
-    if SendHostAsSNI  and (Socket is TInetSocket) then
+    FetchErrorInfo;
+    DoneContext;
+    Exit(False);
+  end;
+
+  if Socket is TInetSocket then
+  begin
+    HostStr := AnsiString(TInetSocket(Socket).Host);
+    TargetStr := HostStr + ':' + IntToStr(TInetSocket(Socket).Port);
+    BIO_ctrl(web, BIO_C_SET_CONNECT, 0, PAnsiChar(TargetStr));
+    if SendHostAsSNI and (HostStr <> '') then
     begin
-      BIO_ctrl(web, BIO_C_DO_STATE_MACHINE,0, nil);
-      BIO_ctrl(web, BIO_C_SET_CONNECT,0, PAnsiChar(AnsiString((Socket as TInetSocket).Host + ':' + IntToStr((Socket as TInetSocket).Port))));
+      SSL := nil;
+      BIO_ctrl(web, BIO_C_GET_SSL, 0, @SSL);
+      if Assigned(SSL) then
+        SSL_ctrl(SSL, SSL_CTRL_SET_TLSEXT_HOSTNAME, TLSEXT_NAMETYPE_host_name, PAnsiChar(HostStr));
     end;
-   BIO_ctrl(web, BIO_C_DO_STATE_MACHINE,0, nil);
-   if Result then
-     Result:= DoVerifyCert;
-   if Result then
-     SetSSLActive(True);
-   end;
+  end;
+
+  if BIO_ctrl(web, BIO_C_DO_STATE_MACHINE, 0, nil) <= 0 then
+  begin
+    FetchErrorInfo;
+    DoneContext;
+    Exit(False);
+  end;
+
+  Result := DoVerifyCert;
+  if Result then
+    SetSSLActive(True)
+  else
+    DoneContext;
 end;
 
 function TAmiSSLSocketHandler.Close: Boolean;
@@ -230,10 +254,6 @@ begin
 end;
 
 function TAmiSSLSocketHandler.InitContext(NeedCertificate:Boolean): Boolean;
-{Const
-  VO : Array[Boolean] of Integer = (SSL_VERIFY_NONE,SSL_VERIFY_PEER);
-var
-  s: AnsiString;}
 begin
   Result := False;
   MaybeInitSSLInterface;
@@ -244,90 +264,61 @@ begin
   SSL_load_error_strings();
   Ctx := SSL_CTX_new(SSLv23_client_method());
   Result := Assigned(Ctx);
-  {try
-    FCTX:=TSSLContext.Create(SSLType);
-  Except
-    CheckSSL(Nil);
-    Result:=False;
-    Exit;
-  end;
-  S:=CertificateData.CipherList;
-  FCTX.SetCipherList(S);
-  FCTX.SetVerify(VO[VerifypeerCert],Nil);
-  FCTX.SetDefaultPasswdCb(@HandleSSLPwd);
-  FCTX.SetDefaultPasswdCbUserdata(self);
-  If NeedCertificate and CertificateData.NeedCertificateData  then
-    if Not CreateSelfSignedCertificate then
-      begin
-      DoneContext;
-      Exit(False);
-      end;
-   if Not InitSSLKeys then
-     begin
-     DoneContext;
-     Exit(False);
-     end;
-   try
-     FSSL:=TSSL.Create(FCTX);
-     Result:=True;
-   Except
-     CheckSSL(Nil);
-     DoneContext;
-     Result:=False;
-   end;}
 end;
 
 function TAmiSSLSocketHandler.Accept: Boolean;
+(*
+var
+  SockBio: PBIO;
+begin
+  Result := InitContext(True);
+  if not Result then
+    Exit;
+
+  Web := BIO_new_ssl(Ctx, 0); // 0 = Server-Modus
+  if not Assigned(Web) then
+  begin
+    FetchErrorInfo;
+    DoneContext;
+    Exit(False);
+  end;
+
+  SockBio := BIO_new_socket(Socket.Handle, BIO_NOCLOSE);
+  if not Assigned(SockBio) then
+  begin
+    FetchErrorInfo;
+    DoneContext;
+    Exit(False);
+  end;
+
+  BIO_push(Web, SockBio);
+
+  if BIO_ctrl(Web, BIO_C_DO_STATE_MACHINE, 0, nil) <= 0 then
+  begin
+    FetchErrorInfo;
+    DoneContext;
+    Exit(False);
+  end;
+
+  SetSSLActive(True);
+  Result := True;
+end;
+ *)
 
 begin
   writeln('Accept not implemented');
   Result := False;
-  {
-  Result:=InitContext(True);
-  if Result then
-    begin
-    Result:=CheckSSL(FSSL.setfd(Socket.Handle));
-    if Result then
-      Result:=CheckSSL(FSSL.Accept);
-    end;
-  SetSSLActive(Result);}
 end;
 
 
 function TAmiSSLSocketHandler.Shutdown(BiDirectional : Boolean): boolean;
-
-var
-  r : integer;
-
 begin
-  Result := True;
-  if Assigned(Web) then
-    BIO_free_all(web);
-  Web := nil;
-  {
-  Result:=assigned(FSsl);
-  if Result then
-    If Not BiDirectional then
-      Result:=CheckSSL(FSSL.Shutdown)
-    else
-      begin
-      r:=FSSL.Shutdown;
-      if r<>0 then
-        Result:=CheckSSL(r)
-      else
-        begin
-        Result:=fpShutdown(Socket.Handle,1)=0;
-        if Result then
-          Result:=CheckSSL(FSsl.Shutdown);
-        end
-      end;
-  If Result then
-    Result:=DoneContext;}
+  //writeln('-->shutdown');
+  Result := DoneContext;
+  //writeln('<--shutdown');
 end;
 
 function TAmiSSLSocketHandler.Send(Const Buffer; Count: Integer): Integer;
-var
-  e: integer;
 begin
   FSSLLastError := 0;
   FSSLLastErrorString:='';
@@ -338,15 +329,7 @@ begin
     if Result < 0 then
       FetchErrorInfo;
   end;
-  {repeat
-    Result:=FSsl.Write(@Buffer,Count);
-    e:=FSsl.GetError(Result);
-  until Not (e in [SSL_ERROR_WANT_READ,SSL_ERROR_WANT_WRITE]);
-  if (E=SSL_ERROR_ZERO_RETURN) then
-    Result:=0
-  else if (e<>0) then
-    FSSLLastError:=e;
-  writeln('<-- send');}
+  //writeln('<-- send');
 end;
 
 function TAmiSSLSocketHandler.Recv(Const Buffer; Count: Integer): Integer;
@@ -361,24 +344,18 @@ begin
     if Result < 0 then
       FetchErrorInfo;
   end;
+  //writeln(PChar(@Buffer));
+  //writeln('<-- recv ', Result);
 
-  {
-  repeat
-    Result:=FSSL.Read(@Buffer ,Count);
-    e:=FSSL.GetError(Result);
-    if (e=SSL_ERROR_WANT_READ) and (Socket.IOTimeout>0) then
-      e:=SSL_ERROR_ZERO_RETURN;
-  until Not (e in [SSL_ERROR_WANT_READ,SSL_ERROR_WANT_WRITE]);
-  if (E=SSL_ERROR_ZERO_RETURN) then
-    Result:=0
-  else if (e<>0) then
-    FSSLLastError:=e;}
-  //writeln('<-- recv');
 end;
 
 function TAmiSSLSocketHandler.BytesAvailable: Integer;
 begin
-  Result:= BIO_ctrl_pending(web);
+  //writeln('-->bytes avail');
+  Result := 0;
+  if Assigned(web) then
+    Result:= BIO_ctrl_pending(web);
+  //writeln('<--bytes avail ', Result);
 end;
 
 Function TAmiSSLSocketHandler.SSLLastError: integer;
@@ -406,9 +383,13 @@ var
   L, RL: Integer;
 begin
   l := BIO_ctrl_pending(B);
-  SetLength(Result, l);
-  FillChar(Result[0], L, 0);
-  RL := BioRead(B, Result, L);
+  RL := 0;
+  if l > 0 then
+  begin
+    SetLength(Result, l);
+    FillChar(Result[0], L, 0);
+    RL := BioRead(B, Result, L);
+  end;
   if RL > 0 then
     SetLength(Result, RL)
   else
